@@ -1,8 +1,10 @@
+importScripts("version.js");
+
 const PAGES = chrome.runtime.getManifest().content_scripts[0].matches;
 
 chrome.runtime.onInstalled.addListener(async () => {
   await chrome.contextMenus.removeAll();
-  const common = { contexts: ["all"], documentUrlPatterns: PAGES };
+  const common = { contexts: ["page", "frame", "selection", "link", "editable", "image", "video", "audio"], documentUrlPatterns: PAGES };
   chrome.contextMenus.create({ ...common, id: "all", title: "Download photos/videos" });
   // Only shown on posts with several items; with one visible item Chrome skips the submenu.
   chrome.contextMenus.create({ ...common, id: "slide", title: "Download only this one", visible: false });
@@ -42,32 +44,21 @@ chrome.contextMenus.onClicked.addListener(async (info, tab) => {
 });
 
 // --- Updates ----------------------------------------------------------------
-// "homepage_url" in the manifest is the GitHub repository. Only the version number
-// is read from it; new code arrives solely when the user runs AKTUALIZUJ.bat.
-const REPO = chrome.runtime.getManifest().homepage_url;
-const VERSION = chrome.runtime.getManifest().version;
+// Only the version number is checked in the background. New files are installed
+// when the user presses the button on update.html or runs AKTUALIZUJ.bat.
 
-function isNewer(a, b) {
-  const [x, y] = [a, b].map((v) => String(v).split(".").map(Number));
-  for (let i = 0; i < 4; i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) > (y[i] || 0);
-  return false;
-}
+const openUpdatePage = () => chrome.tabs.create({ url: "update.html" });
 
-const versionAt = async (url) => {
-  const res = await fetch(url, { cache: "no-store" });
-  return res.ok ? (await res.json()).version : null;
-};
-
-// Tell the user about a new release.
 async function checkOnline() {
-  if (!REPO) return;
-  const latest = await versionAt(`${REPO.replace("https://github.com/", "https://raw.githubusercontent.com/")}/main/rozszerzenie/manifest.json`);
-  if (!latest || !isNewer(latest, VERSION)) return;
+  const latest = await latestVersion();
+  const available = !!latest && isNewer(latest, VERSION);
+  chrome.action.setBadgeText({ text: available ? "1" : "" });
+  if (!available) return;
   chrome.notifications.create("update", {
     type: "basic",
     iconUrl: "icon.png",
     title: `Social Media Downloader: nowa wersja ${latest}`,
-    message: "Uruchom plik AKTUALIZUJ.bat w folderze rozszerzenia albo kliknij tutaj, aby pobrać paczkę.",
+    message: "Kliknij tutaj, aby zaktualizować.",
   });
 }
 
@@ -77,9 +68,20 @@ async function checkDisk() {
   if (onDisk && onDisk !== VERSION) chrome.runtime.reload();
 }
 
+chrome.action.onClicked.addListener(openUpdatePage);
 chrome.notifications.onClicked.addListener((id) => {
-  if (id === "update") chrome.tabs.create({ url: `${REPO}/releases/latest` });
+  if (id === "update") openUpdatePage();
   chrome.notifications.clear(id);
+});
+chrome.runtime.onInstalled.addListener(({ reason, previousVersion }) => {
+  if (reason !== "update" || previousVersion === VERSION) return;
+  chrome.action.setBadgeText({ text: "" });
+  chrome.notifications.create("done", {
+    type: "basic",
+    iconUrl: "icon.png",
+    title: `Zaktualizowano do wersji ${VERSION}`,
+    message: "Odśwież otwarte strony (F5), aby używać nowej wersji.",
+  });
 });
 
 chrome.alarms.onAlarm.addListener((alarm) => {

@@ -1,12 +1,13 @@
 {
   "manifest_version": 3,
   "name": "Social Media Downloader",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "description": "Right-click a post on Instagram, Threads, X, TikTok, Facebook, Reddit, Pinterest, Bluesky, Tumblr or LinkedIn to download its photos and videos.",
   "homepage_url": "https://github.com/realmathev/social-media-downloader",
   "minimum_chrome_version": "111",
   "permissions": ["contextMenus", "downloads", "activeTab", "scripting", "alarms", "notifications"],
   "icons": { "128": "icon.png" },
+  "action": { "default_title": "Social Media Downloader: aktualizacje" },
   "background": { "service_worker": "background.js" },
   "content_scripts": [
     {

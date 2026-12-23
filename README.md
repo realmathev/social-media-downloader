@@ -9,6 +9,6 @@ Rozszerzenie do Chrome: kliknij post prawym przyciskiem myszy i pobierz zdjęcia
 
 ## Aktualizacja
 
-Gdy Chrome pokaże powiadomienie o nowej wersji, uruchom `AKTUALIZUJ.bat` (Windows). Tryb dewelopera na stronie `chrome://extensions` musi pozostać włączony.
+Gdy Chrome pokaże powiadomienie o nowej wersji, kliknij je (albo ikonę rozszerzenia) i naciśnij **Aktualizuj**. Za pierwszym razem wskaż folder `rozszerzenie`. W Windows możesz też uruchomić `AKTUALIZUJ.bat`. Tryb dewelopera na stronie `chrome://extensions` musi pozostać włączony.
 
 Prawa do pobieranych treści należą do ich autorów. Regulaminy niektórych serwisów zabraniają pobierania.

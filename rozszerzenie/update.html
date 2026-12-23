@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<title>Aktualizacja: Social Media Downloader</title>
+<link rel="icon" href="icon.png">
+<style>
+  :root { color-scheme: light dark; --bg: #f4f4f8; --card: #fff; --text: #1d1d24; --muted: #5b5b68; --accent: #b3246b; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #18181c; --card: #25252b; --text: #f1f1f5; --muted: #b0b0bd; --accent: #c93a80; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 24px; background: var(--bg); color: var(--text); font: 16px/1.5 "Segoe UI", system-ui, sans-serif; }
+  main { width: 100%; max-width: 480px; padding: 32px; border-radius: 16px; background: var(--card); }
+  header { display: flex; gap: 16px; align-items: center; margin-bottom: 20px; }
+  header img { width: 52px; }
+  h1 { margin: 0; font-size: 21px; line-height: 1.2; }
+  p { margin: 0 0 16px; }
+  header p, #hint { color: var(--muted); font-size: 14px; margin: 0; }
+  #status { font-size: 18px; font-weight: 600; }
+  button { width: 100%; padding: 13px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font: 600 16px "Segoe UI", system-ui, sans-serif; cursor: pointer; }
+  button:hover { filter: brightness(1.1); }
+  button:focus-visible { outline: 3px solid var(--text); outline-offset: 2px; }
+  button:disabled { opacity: .55; cursor: default; filter: none; }
+  #hint { margin-top: 14px; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="">
+    <div><h1>Social Media Downloader</h1><p>Twoja wersja: <span id="mine"></span></p></div>
+  </header>
+  <p id="status" role="status">Sprawdzam aktualizacje…</p>
+  <button id="go" disabled>Sprawdź ponownie</button>
+  <p id="hint"></p>
+</main>
+<script src="version.js"></script>
+<script src="update.js"></script>
+</body>
+</html>
