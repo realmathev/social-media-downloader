@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Social Media Downloader",
+  "version": "2.2.0",
+  "description": "Right-click a post on Instagram, Threads, X, TikTok, Facebook, Reddit, Pinterest, Bluesky, Tumblr or LinkedIn to download its photos and videos.",
+  "homepage_url": "https://github.com/realmathev/social-media-downloader",
+  "minimum_chrome_version": "111",
+  "permissions": ["contextMenus", "downloads", "activeTab", "scripting", "alarms", "notifications"],
+  "icons": { "128": "icon.png" },
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.instagram.com/*",
+        "https://www.threads.com/*", "https://www.threads.net/*",
+        "https://x.com/*", "https://twitter.com/*",
+        "https://www.tiktok.com/*",
+        "https://www.facebook.com/*", "https://web.facebook.com/*",
+        "https://www.reddit.com/*", "https://old.reddit.com/*",
+        "https://*.pinterest.com/*", "https://*.pinterest.co.uk/*", "https://*.pinterest.de/*", "https://*.pinterest.fr/*",
+        "https://bsky.app/*",
+        "https://*.tumblr.com/*",
+        "https://www.linkedin.com/*"
+      ],
+      "js": ["lib.js", "sites.js", "content.js"],
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "https://www.instagram.com/*",
+        "https://www.threads.com/*", "https://www.threads.net/*",
+        "https://x.com/*", "https://twitter.com/*",
+        "https://www.tiktok.com/*",
+        "https://www.facebook.com/*", "https://web.facebook.com/*",
+        "https://*.pinterest.com/*", "https://*.pinterest.co.uk/*", "https://*.pinterest.de/*", "https://*.pinterest.fr/*"
+      ],
+      "js": ["hook.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    }
+  ]
+}
