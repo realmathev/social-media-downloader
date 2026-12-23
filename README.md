@@ -4,8 +4,7 @@ Rozszerzenie do Chrome: kliknij post prawym przyciskiem myszy i pobierz zdjęcia
 
 **[Pobierz najnowszą wersję (ZIP)](https://github.com/realmathev/social-media-downloader/releases/latest/download/Social-Media-Downloader.zip)**. Instalację krok po kroku opisuje plik `INSTRUKCJA.pdf` w paczce.
 
-- **Sprawdzone:** Instagram, Threads, Facebook, TikTok, Bluesky, Pinterest, Tumblr
-- **Dodane, jeszcze niesprawdzone:** X (Twitter), Reddit, LinkedIn
+**Obsługiwane strony:** Instagram, Threads, Facebook, TikTok, X (Twitter), Reddit, LinkedIn, Bluesky, Pinterest, Tumblr
 
 ## Aktualizacja
 
